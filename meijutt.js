@@ -10,7 +10,8 @@
 //   详情        /meijutt/{id}.html       h1 名称 / o_big_img_bg_b 内 data-src 海报 / des 简介 / play_1..5 线路
 //   播放        /meijuplay/{id}-{line}-{ep}.html   页内 var now=unescape("...index.m3u8")
 //
-// 注意：站内搜索 search.php 有图形验证码（include/vdimgck.php），本蜘蛛不支持搜索，searchable 需设为 0。
+// 注意：站内搜索 search.php 有图形验证码（include/vdimgck.php），无法直接调用；
+// 搜索改为抓 12 个公开列表页（约 470 部）后本地做标题匹配，只覆盖在更/热播/分类前几屏的剧。
 import * as catvod from 'catvod';
 
 const HOST = 'https://www.meijutt.cc';
@@ -29,6 +30,13 @@ const CLASSES = [
   { type_id: 'c4', type_name: '犯罪历史' },
   { type_id: 'c5', type_name: '选秀综艺' },
   { type_id: 'c6', type_name: '动漫卡通' }
+];
+
+// 站内 search.php 有图形验证码，改为抓这些公开列表页后本地做标题匹配
+const SEARCH_PAGES = [
+  '/new100.html', '/alltop_hit.html', '/2026meijutop.html', '/allstate.html', '/jijiangkaibo.html',
+  '/topiclist/1.html',
+  '/mjtt/1.html', '/mjtt/2.html', '/mjtt/3.html', '/mjtt/4.html', '/mjtt/5.html', '/mjtt/6.html'
 ];
 
 function unesc(s) {
@@ -221,6 +229,33 @@ function collectHome(pages) {
   return sortPicFirst(uniq).slice(0, 60);
 }
 
+// 合并多页结果并去重
+function collectAll(pages) {
+  let all = [];
+  for (let i = 0; i < pages.length; i++) all = all.concat(parseList(pages[i] || ''));
+  const seen = {};
+  const out = [];
+  all.forEach(function (v) {
+    if (seen[v.vod_id]) return;
+    seen[v.vod_id] = 1;
+    out.push(v);
+  });
+  return out;
+}
+
+// 关键词匹配：多个词需全部命中标题
+function filterByKey(list, key) {
+  const k = String(key || '').trim().toLowerCase();
+  if (!k) return [];
+  const words = k.split(/\s+/).filter(Boolean);
+  const out = [];
+  list.forEach(function (v) {
+    const n = String(v.vod_name || '').toLowerCase();
+    if (words.every(function (w) { return n.indexOf(w) >= 0; })) out.push(v);
+  });
+  return out;
+}
+
 function get(url) {
   const r = req(url, options());
   return (r && r.content) ? r.content : '';
@@ -243,7 +278,9 @@ const legacy = {
     return JSON.stringify({ list: [buildDetail(id, get(url))] });
   },
   search(key) {
-    return JSON.stringify({ list: [] });
+    const pages = [];
+    for (let i = 0; i < SEARCH_PAGES.length; i++) pages.push(get(HOST + SEARCH_PAGES[i]));
+    return JSON.stringify({ list: filterByKey(collectAll(pages), key) });
   },
   play(flag, id) {
     const url = id.indexOf('http') === 0 ? id : (HOST + id);
@@ -276,7 +313,12 @@ if (typeof Spider === 'function') {
       return { list: [buildDetail(id, await this.fetch(url))] };
     }
     async searchContent(key) {
-      return { list: [] };
+      const self = this;
+      const tasks = SEARCH_PAGES.map(function (p) {
+        return self.fetch(HOST + p).catch(function () { return ''; });
+      });
+      const pages = await Promise.all(tasks);
+      return { list: filterByKey(collectAll(pages), key) };
     }
     async playerContent(flag, id) {
       const url = id.indexOf('http') === 0 ? id : (HOST + id);

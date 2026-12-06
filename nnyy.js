@@ -40,12 +40,6 @@ function absUrl(u) {
   return HOST + (u.startsWith('/') ? u : '/' + u);
 }
 
-// 缩略图 /nnimg2/ 换成大图 /nnimg/（150x214 → 270x381），供电视大屏海报使用
-function bigPic(u) {
-  if (!u) return '';
-  return String(u).replace('/nnimg2/', '/nnimg/');
-}
-
 function options() {
   return { headers: { 'User-Agent': UA, 'Referer': HOST + '/' }, timeout: 20000 };
 }
@@ -72,7 +66,7 @@ function parseList(html) {
     list.push({
       vod_id: vid,
       vod_name: nm ? stripTags(nm[1]) : '',
-      vod_pic: pm ? bigPic(absUrl(pm[1])) : '',
+      vod_pic: pm ? absUrl(pm[1]) : '',
       vod_remarks: rm ? stripTags(rm[1]) : (year ? year : '')
     });
   }
@@ -131,7 +125,7 @@ function buildDetail(id, html) {
   return {
     vod_id: id,
     vod_name: name,
-    vod_pic: picM ? bigPic(absUrl(picM[1])) : '',
+    vod_pic: picM ? absUrl(picM[1]) : '',
     vod_year: year,
     vod_area: area,
     vod_actor: actor,

@@ -20,10 +20,10 @@
       "filterable": 0
     },
     {
-      "key": "gimytv",
-      "name": "剧迷影视",
+      "key": "haopianwang",
+      "name": "好片严选",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/refs/heads/main/gimy.js",
+      "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/main/haopianwang.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -60,6 +60,15 @@
       "name": "努努影院",
       "type": 3,
       "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/main/nnyy.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "zip0",
+      "name": "ZIP0",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/main/zip0.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0

@@ -72,6 +72,16 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
+    },
+    {
+      "key": "souju2",
+      "name": "搜剧AI 4K",
+      "type": 3,
+      "api": "https://aka.doubaocdn.com/s/ErI2MVrCmd",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "timeout": 60
     }
   ],
   "parses": [],

@@ -77,7 +77,7 @@
       "key": "souju2",
       "name": "搜剧AI 4K",
       "type": 3,
-      "api": "https://aka.doubaocdn.com/s/ErI2MVrCmd",
+      "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/main/souju2.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,

@@ -37,16 +37,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
-    },
-    {
-      "key": "zuida",
-      "name": "最大资源",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/linhua8/tvbox-source/main/zuida.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "timeout": 60
     }
   ],
   "parses": [],
@@ -54,20 +44,12 @@
     {
       "name": "Cloudflare",
       "url": "https://cloudflare-dns.com/dns-query",
-      "ips": [
-        "1.1.1.1",
-        "1.0.0.1",
-        "2606:4700:4700::1111",
-        "2606:4700:4700::1001"
-      ]
+      "ips": ["1.1.1.1", "1.0.0.1", "2606:4700:4700::1111", "2606:4700:4700::1001"]
     },
     {
       "name": "Google",
       "url": "https://dns.google/dns-query",
-      "ips": [
-        "8.8.4.4",
-        "8.8.8.8"
-      ]
+      "ips": ["8.8.4.4", "8.8.8.8"]
     }
   ],
   "rules": [
@@ -92,28 +74,16 @@
     },
     {
       "name": "火山嗅探",
-      "hosts": [
-        "huoshan.com"
-      ],
-      "regex": [
-        "item_id="
-      ]
+      "hosts": ["huoshan.com"],
+      "regex": ["item_id="]
     },
     {
       "name": "抖音嗅探",
-      "hosts": [
-        "douyin.com"
-      ],
-      "regex": [
-        "is_play_url="
-      ]
+      "hosts": ["douyin.com"],
+      "regex": ["is_play_url="]
     }
   ],
-  "ads": [
-    "mozai.4gtv.tv",
-    "pv.vipwm.cc",
-    "static-mozai.4gtv.tv"
-  ],
+  "ads": ["mozai.4gtv.tv", "pv.vipwm.cc", "static-mozai.4gtv.tv"],
   "lives": [
     {
       "name": "我的直播",

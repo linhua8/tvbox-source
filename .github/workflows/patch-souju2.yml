@@ -1,0 +1,38 @@
+name: patch-souju2
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-souju2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch souju2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('souju2.js')
+          s = p.read_text()
+          pairs = [
+            ("vod_pic:i.poster_url||i.carousel_url||i.backdrop_url||'',vod_remarks:", "vod_pic:i.poster_url||i.carousel_url||i.backdrop_url||'',vod_pic_slide:i.carousel_url||i.backdrop_url||'',vod_remarks:"),
+            ("vod_pic:o.poster_url||'',vod_year:String(o.year||'')", "vod_pic:o.poster_url||'',vod_pic_slide:o.carousel_url||o.backdrop_url||'',vod_year:String(o.year||'')"),
+            ("vod_pic:t.poster_url||'',vod_year:String(t.year||'')", "vod_pic:t.poster_url||'',vod_pic_slide:t.carousel_url||t.backdrop_url||'',vod_year:String(t.year||'')"),
+          ]
+          for a, b in pairs:
+            s = s.replace(a, b)
+          p.write_text(s)
+          PY
+      - name: Commit
+        run: |
+          if git diff --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add souju2.js
+          git commit -m "feat(souju2): expose vod_pic_slide from carousel/backdrop"
+          git push
